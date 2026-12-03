@@ -409,6 +409,7 @@ class ProductParams(Params):
     def __init__(self):
         super(ProductParams, self).__init__()
         self.sub_params = ['general_params', 'mc_params', 'smooth_params']
+        # self.sub_params = ['general_params', 'mc_params']
         self.general_params = None
         self.mc_params = None
         self.smooth_params = None
@@ -425,12 +426,15 @@ class ProductParams(Params):
     def from_db(self, general_params):
         self.general_params = general_params
         if self.general_params.is_basic_product:
-            self.smooth_params = SmoothParams.from_db(general_params.prod_id)
             self.quality_params = QualityParams.from_db(general_params.prod_id)
 
-    def from_db_with_id(self, prod_id):
-        general_params = GeneralProductParams.from_id(prod_id)
-        self.from_db(general_params)
+            sp = SmoothParams.from_db(general_params.mwl_prod_id)
+            if sp.smooth_type == FIXED:
+                self.smooth_params = sp
+
+    # def from_db_with_id(self, prod_id):
+    #     general_params = GeneralProductParams.from_id(prod_id)
+    #     self.from_db(general_params)
 
     def get_error_params(self, db_options):
         """reads error params
@@ -668,6 +672,7 @@ class GeneralProductParams(Params):
     def __init__(self):
         super(GeneralProductParams, self).__init__()
         # product id
+        self.mwl_prod_id = None
         self.prod_id = None
         self.product_type = None
         self.usecase = None
@@ -696,9 +701,10 @@ class GeneralProductParams(Params):
         self.signals = []
 
     @classmethod
-    def from_extended_query(cls, query):
+    def from_extended_query(cls, query, mwl_prod_id):
         result = cls.from_short_query(query)
 
+        result.mwl_prod_id = mwl_prod_id
         result.valid_alt_range.min_height = float(query.PreProcOptions.min_height)
         result.valid_alt_range.max_height = float(query.PreProcOptions.max_height)
         result.emission_wavelength = float(query.Channels.emission_wavelength)

@@ -402,7 +402,7 @@ class MeasurementParams(Params):
             self.mwl_product_id,
             self.measurement_params.meas_id)
         for q in p_query:
-            general_params = GeneralProductParams.from_extended_query(q)
+            general_params = GeneralProductParams.from_extended_query(q, self.mwl_product_id)
             prod_type = general_params.product_type
             if prod_type in PARAM_CLASSES:
                 prod_params = PARAM_CLASSES[prod_type]()

@@ -36,7 +36,7 @@ from ELDAmwl.database.tables.system_product import PreProcOptions
 from ELDAmwl.database.tables.system_product import Products
 from ELDAmwl.database.tables.system_product import ProductTypes
 from ELDAmwl.database.tables.system_product import SmoothMethod
-from ELDAmwl.database.tables.system_product import SmoothOptions
+from ELDAmwl.database.tables.system_product import SmoothOptionsMWL, SmoothOptions
 from ELDAmwl.database.tables.system_product import SystemProduct
 from ELDAmwl.errors.exceptions import NoBscCalOptions, NoParamsForDepolUncertainty, NoMwlProductDefined, NoELPPFileInDB, \
     NoBasicProductsInDB
@@ -749,9 +749,9 @@ class DBFunc(DBUtils):
             """
 
         options = self.session.query(
-            SmoothOptions,
+            SmoothOptionsMWL,
         ).filter(
-            SmoothOptions.product_id == prod_id)
+            SmoothOptionsMWL.product_id == prod_id)
 
         if options.count() == 1:
             return options[0]

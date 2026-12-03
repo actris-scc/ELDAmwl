@@ -37,6 +37,7 @@ from ELDAmwl.database.tables.system_product import PreProcOptions
 from ELDAmwl.database.tables.system_product import Products
 from ELDAmwl.database.tables.system_product import ProductTypes
 from ELDAmwl.database.tables.system_product import SmoothMethod
+from ELDAmwl.database.tables.system_product import SmoothOptionsMWL
 from ELDAmwl.database.tables.system_product import SmoothOptions
 from ELDAmwl.database.tables.system_product import SmoothTypes
 from ELDAmwl.database.tables.system_product import SystemProduct
@@ -93,6 +94,7 @@ ALL_DB_TABLES = [
     RamanBscMethod,
     SccVersion,
     SmoothMethod,
+    SmoothOptionsMWL,
     SmoothOptions,
     SmoothTypes,
     SystemProduct,

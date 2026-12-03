@@ -1,0 +1,3 @@
+ID,_product_ID,transition_zone_from,transition_zone_to,lowres_lowrange_integration_time,highres_lowrange_integration_time,lowres_lowrange_vertical_resolution,lowres_highrange_vertical_resolution,highres_lowrange_vertical_resolution,highres_highrange_vertical_resolution,_smooth_type
+1396,598,2000.0000,3000.0000,3600,3600,300.0000,900.0000,150.0000,300.0000,1
+552,734,2000.0000,3000.0000,3600,3600,3600,3600,500.0000,2000.0000,120.0000,300.0000,1

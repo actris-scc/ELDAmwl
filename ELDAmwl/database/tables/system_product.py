@@ -165,8 +165,8 @@ class PreProcOptions(Base):
     )
 
 
-class SmoothOptions(Base):
-    __tablename__ = 'smooth_options'
+class SmoothOptionsMWL(Base):
+    __tablename__ = 'smooth_options_mwl'
 
     ID = Column(
         INTEGER,
@@ -175,22 +175,6 @@ class SmoothOptions(Base):
     product_id = Column(
         '_product_ID',
         INTEGER,
-        nullable=False,
-    )
-    lowrange_error_threshold_id = Column(
-        '_lowrange_error_threshold_ID',
-        INTEGER,
-        nullable=False,
-        index=True,
-    )
-    highrange_error_threshold_id = Column(
-        '_highrange_error_threshold_ID',
-        INTEGER,
-        nullable=False,
-        index=True,
-    )
-    detection_limit = Column(
-        DECIMAL(11, 11),
         nullable=False,
     )
     transition_zone_from = Column(
@@ -230,6 +214,36 @@ class SmoothOptions(Base):
     smooth_type_id = Column(
         '_smooth_type',
         INTEGER,
+        nullable=False,
+    )
+
+
+class SmoothOptions(Base):
+    __tablename__ = 'smooth_options'
+
+    ID = Column(
+        INTEGER,
+        primary_key=True,
+    )
+    product_id = Column(
+        '_product_ID',
+        INTEGER,
+        nullable=False,
+    )
+    lowrange_error_threshold_id = Column(
+        '_lowrange_error_threshold_ID',
+        INTEGER,
+        nullable=False,
+        index=True,
+    )
+    highrange_error_threshold_id = Column(
+        '_highrange_error_threshold_ID',
+        INTEGER,
+        nullable=False,
+        index=True,
+    )
+    detection_limit = Column(
+        DECIMAL(11, 11),
         nullable=False,
     )
 
