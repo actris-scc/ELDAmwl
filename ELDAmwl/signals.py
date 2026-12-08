@@ -214,6 +214,8 @@ class Signals(Columns):
     raw_heightres : np.ndarray = None
     num_scan_angles : int = None
     station_altitude : xr.DataArray = None
+    station_latitude : xr.DataArray = None
+    station_longitude : xr.DataArray = None
     is_from_depol_components : bool = None
 
     calc_eff_bin_res_routine : BaseOperationFactory = None
@@ -254,7 +256,9 @@ class Signals(Columns):
             new.ds['mol_depolarization_ratio'] = self.ds.mol_depolarization_ratio.copy(deep=True)
         new.raw_heightres = self.raw_heightres.copy()
         new.num_scan_angles = self.num_scan_angles
-        new.station_altitude = self.station_altitude.copy(deep=True)
+        # new.station_altitude = self.station_altitude.copy(deep=True)
+        # new.station_latitude = self.station_latitude.copy(deep=True)
+        # new.station_longitude = self.station_longitude.copy(deep=True)
         new.is_from_depol_components = self.is_from_depol_components
         new.h = self.h.copy()
         new.g = self.g.copy()
@@ -376,8 +380,12 @@ class Signals(Columns):
         }
 
         # todo: make station_altitude a function of time (moving systems)
-        result.station_altitude = nc_ds.station_altitude
-        result.station_altitude.load()
+        result.ds['station_altitude'] = nc_ds.station_altitude
+        # result.station_altitude.load()
+        result.ds['station_latitude'] = nc_ds.latitude
+        # result.station_latitude.load()
+        result.ds['station_longitude'] = nc_ds.longitude
+        # result.station_longitude.load()
 
         result.ds['altitude'] = nc_ds.altitude
         result.ds['height'] = nc_ds.altitude - nc_ds.station_altitude

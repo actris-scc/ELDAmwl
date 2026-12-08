@@ -66,12 +66,18 @@ class GetProductMatrixDefault(BaseOperation):
                          'units': 'nm',
                          }
         alt_axis = None
+        station_altitude = None
+        station_latitude = None
+        station_longitude = None
 
         for param in params:
             # todo: remove limit to EXT when all prod types are included
             if (alt_axis is None) and (param.product_type in [EXT, RBSC, EBSC, LR, VLDR]):
                 product = self.data_storage.product_qc(param.prod_id_str, res)
                 alt_axis = product.altitude
+                station_altitude = product.ds.station_altitude
+                station_latitude = product.ds.station_latitude
+                station_longitude = product.ds.station_longitude
             else:
                 # todo: find max of alt axes
                 # todo: use concatenate to expand altitude axes
@@ -80,6 +86,9 @@ class GetProductMatrixDefault(BaseOperation):
         return Dict({'shape': (wl_axis.size, alt_axis.shape[0], alt_axis.shape[1]),
                      'alt': alt_axis,
                      'wl': wl_axis,
+                     'station_longitude': station_longitude,
+                     'station_latitude': station_latitude,
+                     'station_altitude': station_altitude,
                      })
 
     def create_empty_dataset(self, ptype, wavelengths):
@@ -90,6 +99,9 @@ class GetProductMatrixDefault(BaseOperation):
 
         ds = xr.Dataset(data_vars={
             'altitude': self.shape.alt,
+            'station_altitude': self.shape.station_altitude,
+            'station_latitude': self.shape.station_latitude,
+            'station_longitude': self.shape.station_longitude,
             'wavelength': self.shape.wl,
             'data': (
                 ['wavelength', 'time', 'level'],

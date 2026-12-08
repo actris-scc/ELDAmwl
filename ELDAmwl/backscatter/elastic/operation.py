@@ -202,6 +202,8 @@ class CalcElastBackscatterDefault(BaseOperation):
         self.result.ds['laser_pointing_angle'] = data.ds.laser_pointing_angle.copy(deep=True)
         self.result.ds['mol_backscatter'] = data.ds.mol_backscatter.copy(deep=True)
         self.result.profile_qf = data.profile_qf.copy(deep=True)
+        for geo_var in ['station_altitude', 'station_latitude', 'station_longitude']:
+            self.result.ds[geo_var] = data.ds[geo_var].copy(deep=True)
 
         return self.result
 

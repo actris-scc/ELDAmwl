@@ -58,9 +58,9 @@ class MWLFileStructure:
 
     HEADER_VARS = {
         GENERAL: [
-            'latitude',
-            'longitude',
-            'station_altitude',
+            # 'latitude',
+            # 'longitude',
+            # 'station_altitude',
         ],
         META_DATA: [
             'cloud_mask_type',

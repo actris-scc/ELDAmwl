@@ -124,6 +124,7 @@ class Header(ELDABase):
         result.vars.station_longitude = nc_ds.longitude
         result.vars.station_longitude.load()
         result.vars.station_altitude = nc_ds.station_altitude
+        result.vars.station_altitude.load()
 
         # it is really painful to do these conversions. Unfortunately, I found no better solution
         result.start_time = pd.Timestamp(nc_ds.time_bounds[0, 0].values).to_pydatetime()
@@ -140,7 +141,7 @@ class Header(ELDABase):
                     raise DifferentHeaderExists
 
         for var in self.vars:
-            if bool(self.vars[var] != new_header.vars[var]):
+            if bool((self.vars[var] != new_header.vars[var]).any()):
                 raise DifferentHeaderExists
 
         self.attrs.input_file = self.attrs.input_file + ' ' + new_header.attrs.input_file
@@ -189,14 +190,17 @@ class Header(ELDABase):
     @property
     def latitude(self):
         """measurement site latitude in degrees_north"""
-        return self.attrs.station.station_latitude
+        # return self.attrs.station.station_latitude
+        return self.vars.station_latitude
 
     @property
     def longitude(self):
         """measurement site longitude in degrees_east"""
-        return self.attrs.station.station_longitude
+        # return self.attrs.station.station_longitude
+        return self.vars.station_longitude
 
     @property
     def altitude(self):
         """measurement site altitude in m a.s.l."""
-        return self.attrs.station.station_altitude
+        # return self.attrs.station.station_altitude
+        return self.vars.station_altitude

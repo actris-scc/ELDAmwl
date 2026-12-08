@@ -105,7 +105,8 @@ class GetBasicProductsDefault(BaseOperation):
         """
         print('calculate profile of common height resolution')
         sp = self.product_params.smooth_params
-        station_height = float(self.data_storage.header.vars.station_altitude)
+        # station_height = float(self.data_storage.header.vars.station_altitude.mean())
+        station_height = self.data_storage.header.vars.station_altitude.values
 
         for res in RESOLUTIONS:
             # use dimensions and axes of cloud_mask
@@ -128,8 +129,8 @@ class GetBasicProductsDefault(BaseOperation):
 
             for t in range(cm.time.shape[0]):
                 # first and last bin of transition zone
-                tz_bottom_bin = np.where(cm.altitude[t].values > (sp.transition_zone.bottom + station_height))[0][0]
-                tz_top_bin = np.where(cm.altitude[t].values > (sp.transition_zone.top + station_height))[0][0]
+                tz_bottom_bin = np.where(cm.altitude[t].values > (sp.transition_zone.bottom + station_height[t]))[0][0]
+                tz_top_bin = np.where(cm.altitude[t].values > (sp.transition_zone.top + station_height[t]))[0][0]
 
                 # gradient within transition zone
                 delta_res = (vert_res_high - vert_res_low) / (tz_top_bin - tz_bottom_bin)

@@ -136,8 +136,13 @@ class WriteMWLOutputDefault(BaseOperation):
                     if p_matrix is not None:
                         var_name = MWLFileStructure.NC_VAR_NAMES[ptype]
                         group_data.data_vars[var_name] = p_matrix.data
-                        group_data.data_vars['error_{}'.format(var_name)] = p_matrix.absolute_statistical_uncertainty
-                        group_data.data_vars['{}_meta_data'.format(var_name)] = p_matrix.meta_data
+                        group_data.data_vars[f'error_{var_name}'] = p_matrix.absolute_statistical_uncertainty
+                        group_data.data_vars[f'{var_name}_meta_data'] = p_matrix.meta_data
+
+                        for geo_var in ['station_altitude', 'station_latitude', 'station_longitude']:
+                            if geo_var not in group_data.data_vars:
+                                group_data.data_vars[geo_var] = p_matrix[geo_var]
+
                         if (ptype in MWLFileStructure.PRODUCTS_WITH_SYS_ERROR) and self.cfg.FILE_FORMAT_VERSION:
                             group_data.data_vars['positive_systematic_error_{}'.format(var_name)] = \
                                 p_matrix.absolute_systematic_uncertainty_positive

@@ -29,6 +29,9 @@ class Columns(object):
                 qf=(['time', 'level'], np.empty((0, 0), dtype=np.int8)),
                 binres=(['time', 'level'], np.empty((0, 0), dtype=np.int64)),
                 time_bounds=(['time', 'nv'], np.empty((0, 0), dtype='datetime64[ns]')),
+                station_altitude=(['time'], np.empty((0))),
+                station_latitude=(['time'], np.empty((0))),
+                station_longitude=(['time'], np.empty((0))),
             ),
             coords=dict(
                 time=(['time'], np.empty((0,))),
@@ -38,7 +41,7 @@ class Columns(object):
             )
 
         self.ds.load()
-        self.station_altitude = None
+        # self.station_altitude = None
 
         self._has_sys_err = False
 
@@ -204,12 +207,18 @@ class Columns(object):
         return self.ds.altitude
 
     @property
+    def station_altitude(self):
+        """xarray.DataArray(dimensions=time,level):
+                altitude axis in m a.s.l."""
+        return self.ds.station_altitude
+
+    @property
     def height(self):
         """xarray.DataArray(dimensions=time,level): height axis in m a.g."""
         if 'height' in self.ds.data_vars:
             return self.ds.height
         else:
-            return self.altitude - self.station_altitude
+            return self.altitude - self.ds.station_altitude
 
     @property
     def num_times(self):
